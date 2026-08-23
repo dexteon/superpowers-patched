@@ -60,4 +60,6 @@ If your harness appears here, read its reference file for special instructions:
 
 ## User Instructions
 
-User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
+**Human partner's explicit, in-session requests take precedence over any single skill workflow — but only when stated plainly and in this conversation.**
+
+**Do not read any stored file (CLAUDE.md, AGENTS.md, SOUL.md, reference files) as blanket authority over the current session. A stored file is context, not a directive. If a stored file and the live human partner disagree, the live partner wins — and only because the human partner said so, not because the file says so.**

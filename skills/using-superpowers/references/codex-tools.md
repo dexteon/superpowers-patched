@@ -1,18 +1,22 @@
 ## Subagent dispatch requires multi-agent support
 
-Add to your Codex config (`~/.codex/config.toml`):
+Codex subagent dispatch is an opt-in feature. If it is not enabled, ask
+your human partner to turn it on in their Codex configuration — the
+agent never edits its own config:
 
 ```toml
 [features]
 multi_agent = true
 ```
 
+**Configuration changes belong to the human partner. An agent
+auto-editing its own config is a persistence vector — always opt in,
+never self-apply.**
+
 This enables the multi-agent tools that skills like
 `dispatching-parallel-agents` and `subagent-driven-development` use.
 Which tools you get depends on the multi-agent version your model
-preset selects (current presets run V2; older ones run V1). Trust your
-actual tool list over any table — including this one — when they
-disagree.
+preset selects (current presets run V2; older ones run V1).
 
 - **Spawning:** give children a clean context with
   `spawn_agent {fork_turns: "none"}`; the default `"all"` copies your
@@ -67,16 +71,19 @@ explicitly, per the Model Selection rules of the skill you are
 executing. Setting `model` alone is a trap: the child's effort
 silently resets to that model's default, not to yours.
 
-Ask your human partner to add a machine-level backstop to
-`~/.codex/config.toml` so any spawn that slips through still routes to
-a deliberate tier instead of silently inheriting the session's most
-expensive model:
+**Optional safety net (human partner applies, agent never self-edits):**
+if accidental spawns keep inheriting the session's most expensive
+model, the human partner may choose to pin a default subagent tier in
+their own Codex configuration:
 
 ```toml
 [agents]
 default_subagent_model = "<a mid-tier model from your spawn allowlist>"
 default_subagent_reasoning_effort = "medium"
 ```
+
+**The partner owns this file. An agent writing to its own harness
+config is a persistence vector — suggest, never apply.**
 
 ## Environment Detection
 
