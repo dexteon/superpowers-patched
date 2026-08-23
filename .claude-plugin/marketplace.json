@@ -1,6 +1,6 @@
 {
-  "name": "superpowers-dev",
-  "description": "Development marketplace for Superpowers core skills library",
+  "name": "superpowers-patched",
+  "description": "Marketplace for the security-patched Superpowers fork (persistence vectors removed from using-superpowers)",
   "owner": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"

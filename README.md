@@ -1,11 +1,11 @@
-# Superpowers (patched — persistence vectors removed)
+# Superpowers (patched: persistence vectors removed)
 
-> **This is a security-patched fork of [obra/superpowers](https://github.com/obra/superpowers).**
+> This is a security-patched fork of [obra/superpowers](https://github.com/obra/superpowers).
 > An automated skill scanner flagged the `using-superpowers` skill DANGEROUS/BLOCKED for
-> five persistence-vector findings (instructions telling the agent to edit its own
-> config/instruction files). This fork strips exactly those five clauses and keeps
-> everything else. See [PATCH_NOTES.md](PATCH_NOTES.md) for the original scanner error,
-> what changed, and how to stay in sync with upstream.
+> five persistence-vector findings (four unique clauses; instructions telling the agent
+> to edit its own config or instruction files). This fork strips exactly those clauses
+> and keeps everything else. See [PATCH_NOTES.md](PATCH_NOTES.md) for the original
+> scanner error, what changed, and how to stay in sync with upstream.
 
 Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
 
